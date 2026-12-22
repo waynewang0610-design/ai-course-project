@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments and tools
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data: 本项目使用 scikit-learn 内置数据集，不提交数据文件
+data/raw/
+data/processed/
+
+# Generated artifacts
+runs/
+outputs/
+artifacts/
+*.pt
+*.pth
+*.ckpt
+
+# results/raw/ 为逐次运行的原始输出，可由命令重新生成，默认不提交；
+# results/summary/ 与 figures/ 为汇总表和图形（体积很小），保留以便报告引用和复查。
+results/raw/*
+!results/raw/.gitkeep
+
+# Notebook checkpoints and OS files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
