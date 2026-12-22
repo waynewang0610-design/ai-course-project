@@ -1,0 +1,68 @@
+{
+  "experiment": "main",
+  "generated_at": "2026-12-08T23:56:23+08:00",
+  "command": "python -m ai_project main --dataset wine",
+  "config_file": "configs/default.yaml",
+  "dataset": {
+    "name": "wine",
+    "source": "sklearn.datasets.load_wine (UCI Wine)",
+    "n_samples": 178,
+    "n_features": 13,
+    "class_counts": {
+      "class_0": 59,
+      "class_1": 71,
+      "class_2": 48
+    }
+  },
+  "split": {
+    "method": "stratified train/val/test (sklearn train_test_split, 两次)",
+    "test_size": 0.2,
+    "val_size": 0.2,
+    "per_seed_sizes": {
+      "0": {
+        "train": 106,
+        "val": 36,
+        "test": 36
+      },
+      "1": {
+        "train": 106,
+        "val": 36,
+        "test": 36
+      },
+      "42": {
+        "train": 106,
+        "val": 36,
+        "test": 36
+      }
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    42
+  ],
+  "default_model_params": {
+    "DecisionTree": {
+      "criterion": "gini",
+      "max_depth": null
+    },
+    "KNN": {
+      "n_neighbors": 5,
+      "weights": "uniform"
+    },
+    "SVM-RBF": {
+      "kernel": "rbf",
+      "C": 1.0,
+      "gamma": "scale"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "PyYAML": "6.0.4",
+    "os": "Linux 6.12.113+ x86_64"
+  }
+}

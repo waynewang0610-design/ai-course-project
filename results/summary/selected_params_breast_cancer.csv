@@ -1,0 +1,4 @@
+﻿model,param_name,selected_value,selection_metric,val_metric_mean,val_accuracy_mean
+DecisionTree,max_depth,5,val_f1_macro,0.9443150494349872,0.9473684210526315
+KNN,n_neighbors,3,val_f1_macro,0.9716079495732902,0.9736842105263158
+SVM-RBF,C,10,val_f1_macro,0.9843672589050808,0.9853801169590642

@@ -1,0 +1,36 @@
+# 单一配置源：主对比与参数实验都读取本文件。命令行参数可覆盖 dataset 与 seeds。
+dataset: breast_cancer        # breast_cancer（二分类）或 wine（三分类）
+seeds: [0, 1, 42]             # 每个种子做一次分层 train/val/test 划分，全部结果保留
+
+# 数据职责（占全体样本比例）：
+#   train 60% 拟合模型与 StandardScaler
+#   val   20% 参数实验扫参、选择超参数
+#   test  20% 最终无偏评估；不参与任何调参或模型选择
+split:
+  test_size: 0.2
+  val_size: 0.2
+
+timing_repeats: 7             # 计时重复次数，取中位数
+
+# 基线：决策树（主对比使用这里预先声明的默认超参数，不按测试集调整）
+decision_tree:
+  criterion: gini
+  max_depth: null             # null 表示不限制
+
+# 对照：KNN
+knn:
+  n_neighbors: 5
+  weights: uniform
+
+# 对照：SVM（RBF 核）
+svm:
+  kernel: rbf
+  C: 1.0
+  gamma: scale
+
+# 参数实验：对每个模型扫描一个关键超参数；只在验证集上评估与选择
+param_experiment:
+  selection_metric: f1_macro  # 选择依据：验证集 Macro-F1 均值
+  decision_tree_max_depth: [1, 2, 3, 4, 5, 6, 8, 10, 15, null]
+  knn_n_neighbors: [1, 3, 5, 7, 9, 11, 15, 21, 31]
+  svm_C: [0.01, 0.1, 1, 10, 100]
